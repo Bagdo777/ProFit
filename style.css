@@ -515,7 +515,7 @@ i{
     margin-top: 60px;
 }
 
-/* სამივე ბარათის საერთო სტილი */
+
 .plan1,
 .plan2,
 .planmain {
@@ -525,14 +525,15 @@ i{
     border: 2px solid var(--main);
     border-radius: 14px;
     box-shadow: 0 0 15px rgba(72, 255, 0, 0.4);
-    transition: transform 0.3s, box-shadow 0.3s;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s, border-color 0.3s;
 }
 
 .plan1:hover,
 .plan2:hover {
+    background: var(--accent);
+    border-color: var(--accent);
     transform: translateY(-6px);
-    box-shadow: 0 0 15px rgba(72, 255, 0, 0.4);
-;
+    box-shadow: 0 0 40px rgba(112, 115, 240, 0.8);
 }
 
 .plan1 h3,
@@ -598,41 +599,60 @@ i{
 
 
 .planmain {
-    background: var(--accent);
-    border-color: var(--accent);
     padding: 40px 24px;
     transform: scale(1.06);
     box-shadow: 0 0 30px rgba(112, 115, 240, 0.5);
 }
 
 .planmain:hover {
+     
+    background: var(--accent);
+    border-color: var(--accent);
     transform: scale(1.06) translateY(-6px);
     box-shadow: 0 0 40px rgba(112, 115, 240, 0.8);
 }
 
-.planmain li.yes::before {
+
+.plan1:hover .price,
+.plan2:hover .price,
+.planmain:hover .price {
     color: white;
 }
 
-.planmain .price {
-    color: white;
-}
-
-.planmain .price span {
+.plan1:hover .price span,
+.plan2:hover .price span,
+.planmain:hover .price span {
     color: rgba(255, 255, 255, 0.8);
 }
 
-.plan-btn-main {
+.plan1:hover li.no::before,
+.plan2:hover li.no::before,
+.planmain:hover li.no::before {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.plan1:hover li.no,
+.plan2:hover li.no,
+.planmain:hover li.no {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.plan1:hover .price span,
+.plan2:hover .price span,
+.planmain:hover .price span {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.plan1:hover .btn-outline,
+.plan2:hover .btn-outline,
+.planmain:hover .btn-outline {
     background: var(--main);
-    border: 2px solid var(--main);
+    border-color: var(--main);
     color: black;
 }
 
-.plan-btn-main:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px   rgba(72, 255, 0, 0.4);
-;
-}
+
+
 
 
 .activities {
@@ -716,6 +736,26 @@ i{
     content: "✓";
     color: var(--main);
     font-weight: 700;
+}
+
+
+@media (max-width: 600px) {
+    .mot p {
+        display: block;
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    .mot span {
+        display: block;
+    }
+}
+
+@media (max-width: 700px) {
+    .planmain,
+    .planmain:hover {
+        transform: none;
+    }
 }
 
 
